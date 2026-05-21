@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الاتحاد العام لطلبة سوريا - كوتاهيا | تسجيل اللاعبين</title>
+    
+    <!-- Favicon - شعار الموقع في تبويب المتصفح -->
+    <link rel="icon" type="image/png" href="https://a.top4top.io/p_3709braso1.png">
+    <link rel="apple-touch-icon" href="https://a.top4top.io/p_3709braso1.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+            min-height: 100vh;
+            background: #0a0f0a;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ========== فيديو الخلفية المتحرك ========== */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            object-fit: cover;
+        }
+        
+        .overlay-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(8, 28, 14, 0.92), rgba(2, 12, 4, 0.88));
+            z-index: -1;
+        }
+
+        /* ========== خلفية كرة القدم ثلاثية الأبعاد ========== */
+        .football-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle-ball {
+            position: absolute;
+            background: radial-gradient(circle at 35% 35%, #fff, #ddd, #999);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatParticle linear infinite;
+        }
+        
+        .particle-ball::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, #000 0px, #000 3px, #fff 3px, #fff 10px);
+            border-radius: 50%;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.12; }
+            90% { opacity: 0.12; }
+            100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* ========== البطاقة الرئيسية - تصميم زجاجي فاخر ========== */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 30px auto;
+            background: rgba(10, 20, 8, 0.82);
+            backdrop-filter: blur(18px);
+            border-radius: 60px;
+            padding: 30px 28px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,55,0.15) inset;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 40px 70px rgba(0,0,0,0.6);
+        }
+
+        /* ========== الهيدر مع الشعار ========== */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            background: linear-gradient(145deg, rgba(212,175,55,0.15), rgba(0,0,0,0.3));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2.5px solid #d4af37;
+            box-shadow: 0 0 30px rgba(212,175,55,0.3);
+            transition: transform 0.3s;
+        }
+        
+        .logo-wrapper:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 45px rgba(212,175,55,0.5);
+        }
+        
+        .union-logo {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        
+        .union-title-ar {
+            color: #F5E6B2;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+            line-height: 1.4;
+        }
+        
+        .union-title-en {
+            color: #d4af37;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .game-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(0,0,0,0.4));
+            padding: 5px 15px;
+            border-radius: 60px;
+            margin-top: 12px;
+            border: 1px solid rgba(212,175,55,0.4);
+        }
+        
+        .game-badge span {
+            color: #FFD966;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* ========== بطاقات المباراة ========== */
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 25px 0;
+        }
+        
+        .match-card {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 14px 10px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.25);
+            transition: all 0.3s;
+        }
+        
+        .match-card:hover {
+            background: rgba(212,175,55,0.1);
+            transform: translateY(-4px);
+            border-color: rgba(212,175,55,0.5);
+        }
+        
+        .match-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .match-label {
+            color: #c9ae5c;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .match-value {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+        
+        .countdown-number {
+            color: #FFD966;
+            font-size: 1rem;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        
+        .full-width-card {
+            grid-column: span 2;
+            background: linear-gradient(95deg, rgba(212,175,55,0.12), rgba(0,0,0,0.4));
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+
+        /* ========== عداد التسجيل ========== */
+        .register-counter {
+            background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(0,0,0,0.35));
+            border-radius: 80px;
+            padding: 12px 18px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid rgba(212,175,55,0.25);
+        }
+        
+        .counter-label {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .counter-number {
+            background: #00000055;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #FFD966;
+            font-family: monospace;
+        }
+        
+        .counter-max {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* ========== الفورم ========== */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px 22px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.25s;
+            outline: none;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 18px rgba(212,175,55,0.3);
+            background: rgba(0, 0, 0, 0.75);
+        }
+        
+        .input-group label {
+            position: absolute;
+            right: 22px;
+            top: -12px;
+            background: #0a2f1a;
+            padding: 0 14px;
+            font-size: 0.7rem;
+            color: #FFDF85;
+            font-weight: 700;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ========== مركز اللاعب البصري ========== */
+        .position-visual {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 3px solid #d4af37;
+        }
+        
+        .position-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #1e3a2a, #0e2618);
+            padding: 8px 28px;
+            border-radius: 60px;
+            border: 1px solid #d4af37;
+        }
+        
+        .position-badge i {
+            font-size: 1.4rem;
+            color: #d4af37;
+        }
+        
+        .position-badge span {
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ========== الزر الرئيسي ========== */
+        .btn-gold {
+            width: 100%;
+            background: linear-gradient(105deg, #d4af37, #b8860b);
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #1a2e0a;
+            border-radius: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s;
+            box-shadow: 0 6px 0 #6b4c1c;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #5a3e16;
+            background: linear-gradient(105deg, #e6c452, #ca9a1f);
+        }
+        
+        .btn-gold:active {
+            transform: translateY(2px);
+        }
+        
+        .btn-gold:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        /* ========== رسائل الحالة ========== */
+        .message-area {
+            margin-top: 18px;
+            text-align: center;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+        
+        .alert-success {
+            background: #1f5a2ecc;
+            border-right: 4px solid #d4af37;
+            color: #f9f3d9;
+        }
+        
+        .alert-error {
+            background: #7a2e2ecc;
+            border-right: 4px solid #ff6b6b;
+            color: #fff;
+        }
+        
+        .full-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, #1a3a2a, #0e261a);
+            border-radius: 48px;
+            border: 2px solid #d4af37;
+            animation: softPulse 1.8s infinite;
+        }
+        
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212,175,55,0.3); }
+            70% { box-shadow: 0 0 0 18px rgba(212,175,55,0); }
+            100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+        }
+        
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #b9aa7a;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 550px) {
+            .glass-card { padding: 22px; margin: 15px; }
+            .union-title-ar { font-size: 1rem; }
+            .counter-number { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- فيديو خلفية (ملعب متحرك) -->
+    <video class="video-bg" autoplay loop muted playsinline>
+        <source src="https://l.top4top.io/m_3793p0uee1.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-gradient"></div>
+    
+    <!-- جسيمات كرات متحركة -->
+    <div class="football-particles" id="particles"></div>
+
+    <div class="glass-card" data-aos="fade-up" data-aos-duration="800">
+        <div class="hero-section">
+            <div class="logo-wrapper">
+                <img class="union-logo" src="https://a.top4top.io/p_3709braso1.png" alt="شعار الاتحاد" onerror="this.src='https://img.icons8.com/color/96/football2--v1.png'">
+            </div>
+            <div class="union-title-ar">الاتحاد العام لطلبة سوريا - كوتاهيا</div>
+            <div class="union-title-en">Syrian Students Union - Kutahya</div>
+            <div class="game-badge">
+                <span><i class="fas fa-gamepad"></i> لعبة طلاب الاتحاد <i class="fas fa-futbol"></i></span>
+            </div>
+        </div>
+
+        <!-- بطاقات المعلومات -->
+        <div class="match-grid">
+            <div class="match-card">
+                <div class="match-icon">📍</div>
+                <div class="match-label">الملعب</div>
+                <div class="match-value">Kütahya Anadolu Halısaha</div>
+            </div>
+            <div class="match-card">
+                <div class="match-icon">🗓️</div>
+                <div class="match-label">التاريخ</div>
+                <div class="match-value">23.05.2026</div>
+            </div>
+            <div class="match-card">
+                <div class="match-icon">⏱️</div>
+                <div class="match-label">الوقت</div>
+                <div class="match-value">8:00 - 9:00 مساءً</div>
+            </div>
+            <div class="match-card">
+                <div class="match-icon">⏳</div>
+                <div class="match-label">المتبقي</div>
+                <div class="match-value countdown-number" id="countdownDisplay">--</div>
+            </div>
+            <div class="match-card full-width-card">
+                <div class="match-icon">🏆</div>
+                <div class="match-label">نوع اللعبة</div>
+                <div class="match-value">🎮 لعبة طلاب الاتحاد 🎮 | تجمع رياضي وترفيهي لطلاب سوريا</div>
+            </div>
+        </div>
+
+        <!-- عداد التسجيل المتبقي -->
+        <div class="register-counter">
+            <span class="counter-label"><i class="fas fa-futbol"></i> المقاعد المتاحة</span>
+            <div>
+                <span class="counter-number" id="availableSeats">--</span>
+                <span class="counter-max"> / 12</span>
+            </div>
+        </div>
+
+        <!-- فورم التسجيل -->
+        <div id="formSection">
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>👤 الاسم الكامل (ثلاثي)</label>
+                    <input type="text" id="fullname" placeholder="مثال: عمر خالد الحموي" required>
+                </div>
+                <div class="input-group">
+                    <label>⚽ مركز اللعب</label>
+                    <select id="position" required>
+                        <option value="">اختر مركزك الأساسي</option>
+                        <option>🥅 حارس مرمى</option>
+                        <option>🛡️ مدافع</option>
+                        <option>⚙️ وسط مدافع</option>
+                        <option>🔥 وسط مهاجم</option>
+                        <option>🎯 مهاجم صريح</option>
+                        <option>💨 جناح</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>📱 رقم الواتساب</label>
+                    <input type="tel" id="phone" placeholder="مثال: 0991234567" required>
+                </div>
+
+                <!-- إظهار المركز بشكل جمالي -->
+                <div id="positionPreview" style="display: none;" class="position-visual">
+                    <div class="position-badge">
+                        <i class="fas fa-futbol"></i>
+                        <span id="previewPositionText">--</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold" id="submitBtn">
+                    <i class="fas fa-pen-fancy"></i> سجّل في لعبة طلاب الاتحاد <i class="fas fa-trophy"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- رسالة اكتمال العدد -->
+        <div id="fullMessage" style="display: none;">
+            <div class="full-box">
+                <i class="fas fa-crown" style="font-size: 3rem; color: #d4af37;"></i>
+                <h2 style="color: #d4af37; margin: 15px 0;">🎉 اكتمل العدد! 🎉</h2>
+                <p>تم تسجيل 12 لاعبًا بنجاح في لعبة طلاب الاتحاد</p>
+                <p style="font-size: 0.8rem;">نلتقي في الملعب بتاريخ 23.05.2026 الساعة 8 مساءً</p>
+                <p style="font-size: 0.75rem; margin-top: 10px;">الاتحاد العام لطلبة سوريا - كوتاهيا</p>
+            </div>
+        </div>
+
+        <div id="feedbackMsg" class="message-area"></div>
+
+        <footer>
+            <span><i class="fas fa-shield-alt"></i> العدد محدود | 12 لاعباً فقط</span>
+            <span><i class="fas fa-clock"></i> المباراة 23.05.2026 | 8:00 - 9:00 م</span>
+            <span><i class="fas fa-map-pin"></i> Kütahya Anadolu Halısaha</span>
+            <span><i class="fas fa-users"></i> الاتحاد العام لطلبة سوريا</span>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        
+        // ========== جسيمات كرة القدم ==========
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 24; i++) {
+                const ball = document.createElement('div');
+                ball.classList.add('particle-ball');
+                const size = Math.floor(Math.random() * 45) + 20;
+                ball.style.width = size + 'px';
+                ball.style.height = size + 'px';
+                ball.style.left = Math.random() * 100 + '%';
+                ball.style.animationDuration = Math.random() * 18 + 12 + 's';
+                ball.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(ball);
+            }
+        }
+        createParticles();
+
+        // ========== إعدادات المباراة (التاريخ: 23 مايو 2026) ==========
+        const matchDate = new Date(2026, 4, 23, 20, 0, 0);
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diff = matchDate - now;
+            if (diff <= 0) {
+                document.getElementById('countdownDisplay').innerHTML = '🎉 المباراة الآن 🎉';
+                return;
+            }
+            const days = Math.floor(diff / (1000*60*60*24));
+            const hours = Math.floor((diff % (86400000)) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+            let text = '';
+            if (days > 0) text += `${days} ي `;
+            text += `${hours} س ${minutes} د ${secs} ث`;
+            document.getElementById('countdownDisplay').innerHTML = text;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // ========== ربط Google Apps Script ==========
+        // ⚠️ مهم: استبدل هذا الرابط برابط Google Apps Script الخاص بك
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAwPyq1xDYgkHl1hK0GR4_Ij8iVnmNL6DjV3HDYvYgQhsjd2wJ3hN0grgXgAuXN5-_3g/exec';
+        const MAX_PLAYERS = 12;
+        
+        async function fetchStats() {
+            try {
+                const res = await fetch(SCRIPT_URL);
+                const data = await res.json();
+                if (data.success) {
+                    const remaining = data.remaining;
+                    document.getElementById('availableSeats').innerText = remaining;
+                    const formDiv = document.getElementById('formSection');
+                    const fullDiv = document.getElementById('fullMessage');
+                    if (data.isFull) {
+                        formDiv.style.display = 'none';
+                        fullDiv.style.display = 'block';
+                    } else {
+                        formDiv.style.display = 'block';
+                        fullDiv.style.display = 'none';
+                    }
+                }
+            } catch (err) {
+                console.warn('خطأ في جلب الإحصائيات:', err);
+                document.getElementById('availableSeats').innerText = '?';
+            }
+        }
+        
+        // ========== معاينة المركز ==========
+        const positionSelect = document.getElementById('position');
+        const previewDiv = document.getElementById('positionPreview');
+        const previewSpan = document.getElementById('previewPositionText');
+        positionSelect.addEventListener('change', () => {
+            if (positionSelect.value && positionSelect.value !== '') {
+                previewSpan.innerText = positionSelect.value;
+                previewDiv.style.display = 'block';
+            } else {
+                previewDiv.style.display = 'none';
+            }
+        });
+        
+        // ========== إرسال التسجيل ==========
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullname').value.trim();
+            const position = document.getElementById('position').value;
+            const phone = document.getElementById('phone').value.trim();
+            const feedback = document.getElementById('feedbackMsg');
+            
+            if (!name || !position || !phone) {
+                feedback.innerHTML = '<div class="alert alert-error">⚠️ جميع الحقول مطلوبة</div>';
+                setTimeout(() => feedback.innerHTML = '', 2500);
+                return;
+            }
+            if (!phone.match(/^[0-9]{9,12}$/)) {
+                feedback.innerHTML = '<div class="alert alert-error">📞 رقم الهاتف غير صالح (أرقام فقط)</div>';
+                setTimeout(() => feedback.innerHTML = '', 2500);
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> جاري التسجيل...';
+            
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, position, phone })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    feedback.innerHTML = `<div class="alert alert-success">✅ تم تسجيل ${name} بنجاح في لعبة طلاب الاتحاد! 🎉</div>`;
+                    document.getElementById('registerForm').reset();
+                    previewDiv.style.display = 'none';
+                    await fetchStats();
+                } else {
+                    feedback.innerHTML = `<div class="alert alert-error">❌ ${result.message}</div>`;
+                }
+            } catch (err) {
+                feedback.innerHTML = '<div class="alert alert-error">❌ خطأ في الشبكة، حاول مجدداً</div>';
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-pen-fancy"></i> سجّل في لعبة طلاب الاتحاد <i class="fas fa-trophy"></i>';
+            setTimeout(() => feedback.innerHTML = '', 4000);
+        });
+        
+        fetchStats();
+        setInterval(fetchStats, 15000);
+    </script>
+</body>
+</html>
